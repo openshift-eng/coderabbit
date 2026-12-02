@@ -73,24 +73,6 @@ reviews:
           Flag use of Co-Authored-By for AI tools.
         mode: "warning"
 
-      - name: "upstream-cherry-picks"
-        mode: error
-        instructions: |
-          Upstream is the repository this one was forked from (GitHub API `parent.full_name`). If this repository is not a fork, pass and do not continue with this check.
-
-          Commits with prefix `UPSTREAM: <number>: <message>` are cherry-picks of upstream PR <number>.
-          Skip `UPSTREAM: <carry>:` and `UPSTREAM: <drop>:` commits, and ignore files in `vendor/`.
-          Group the remaining commits of this PR by <number>. A group is either a single squashed commit or several commits (for example one per upstream commit). Evaluate each group as a whole: combine the changes of all its commits in commit order and compare the combined result with the full diff of upstream PR <number>. A single commit of a multi-commit group does not need to match the whole upstream PR on its own.
-          A group fails if the upstream PR does not exist or cannot be fetched, if the combined commits change files or code that the upstream PR does not, or if they together miss upstream changes.
-          Line offsets, context lines and small merge conflict fixes that look like a result of backport are fine.
-
-          OUTPUT: The explanation must contain only the failed groups, as one paragraph in exactly this format, with full URLs and SHAs, as it will be rendered in one small table cell. List one `D` link per commit of the group; number them `D1`, `D2`, ... when the group has more than one commit:
-
-          FAILED: `UPSTREAM: 3141`, `UPSTREAM: 4999`. **Details:** `UPSTREAM: 3141` ([U](https://github.com/{upstream}/pull/3141), [D1](https://github.com/{this repo}/pull/{this PR}/commits/{sha1}), [D2](https://github.com/{this repo}/pull/{this PR}/commits/{sha2})): changes `go.mod`, upstream changes only `tests/e2e/go.mod`. `UPSTREAM: 4999` ([D](...)): upstream PR does not exist.
-
-          Write nothing before `FAILED:` and nothing after the last failed group. In particular, do not write: whether the repository is a fork, its parent, API responses, how many commits or groups failed, skipped or `<carry>` commits, passed groups, vendor files, or a conclusion.
-          If no commit fails, write only: All `UPSTREAM:` commits match their upstream PRs.
-
   # Taken from prodsec suggested configuration: https://github.com/RedHatProductSecurity/prodsec-skills/blob/main/.coderabbit.yaml
   path_instructions:
 
